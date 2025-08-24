@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Menu</title>
+  <style>
+    :root{
+      --green-soft:#eafcf3;
+      --green-light:#d1fae5;
+      --green:#34d399;
+      --green-deep:#059669;
+      --card-bg:#ffffffcc;
+    }
+
+    body{
+      font-family:"Bradley Hand ITC","Comic Sans MS",cursive,sans-serif;
+      margin:0; padding:0;
+      background: linear-gradient(135deg,var(--green-soft),#ffffff);
+      color:#1a1a1a;
+    }
+
+    header{
+      text-align:center;
+      padding:36px 16px 28px;
+      background: linear-gradient(90deg,#a7f3d0,#6ee7b7);
+      color:#fff;
+      letter-spacing:3px;
+      font-size:2.8rem;
+      font-weight:bold;
+      text-transform:uppercase;
+      text-shadow:0 0 10px rgba(52,211,153,.5);
+      border-bottom-left-radius:32px;
+      border-bottom-right-radius:32px;
+      box-shadow:0 6px 18px rgba(0,0,0,.08);
+      animation:glow 2.2s ease-in-out infinite alternate;
+    }
+    @keyframes glow{
+      from{ text-shadow:0 0 6px #6ee7b7,0 0 10px #34d399 }
+      to  { text-shadow:0 0 16px #6ee7b7,0 0 26px #34d399 }
+    }
+
+    .menu-section{
+      margin:26px auto;
+      max-width:900px;
+      background:var(--card-bg);
+      border-radius:16px;
+      padding:26px 22px 28px;
+      backdrop-filter: blur(8px);
+      box-shadow:0 6px 20px rgba(0,0,0,.08);
+      position:relative;
+      overflow:hidden;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .menu-section:hover{
+      transform: translateY(-4px);
+      box-shadow:0 12px 28px rgba(0,0,0,.12);
+    }
+
+    .menu-section h2{
+      font-size:1.8rem;
+      color:var(--green-deep);
+      border-bottom:2px solid var(--green);
+      padding:8px 12px;
+      margin:0 0 18px;
+      position:relative;
+      z-index:2;
+      display:inline-block;
+      opacity:0; transform:translateY(12px);
+      animation:fadeInUp .8s forwards;
+    }
+    .menu-section h2::before{
+      content:"";
+      position:absolute; z-index:-1;
+      left:-14px; right:-14px; top:-6px; bottom:-6px;
+      background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.92));
+      border-radius:12px;
+    }
+
+    ul{
+      list-style:none; padding:0; margin:0; position:relative; z-index:1; max-width:720px; margin-inline:auto;
+      opacity:0; transform:translateY(12px); animation:fadeInUp .8s .05s forwards;
+    }
+    li{
+      display:flex; justify-content:space-between; align-items:center;
+      padding:10px 0; border-bottom:1px dashed var(--green-light);
+      font-size:1.12rem;
+    }
+    li:last-child{ border-bottom:none; }
+    .price{ font-weight:bold; color:var(--green-deep); }
+
+    .menu-section.with-logo::before{
+      content:"";
+      position:absolute;
+      top:50%; left:50%;
+      height:var(--logo-height,320px);
+      aspect-ratio:1/1;
+      transform:translate(-50%,-50%);
+      background:url("Untitled%20design.png") no-repeat center;
+      background-size:contain;
+      opacity:.12;
+      pointer-events:none;
+      z-index:0;
+      transition: transform .6s ease, opacity .6s ease;
+    }
+    .menu-section.with-logo:hover::before{
+      transform:translate(-50%,-50%) scale(1.05);
+      opacity:.18;
+    }
+
+    @keyframes fadeInUp{ to { opacity:1; transform:translateY(0) } }
+
+    footer{
+      margin-top:34px;
+      text-align:center;
+      background: linear-gradient(90deg,#d1fae5,#ffffff);
+      border-top:2px solid #a7f3d0;
+      padding:22px 12px;
+      color:#065f46;
+      font-family: "Times New Roman", serif;
+    }
+    .contact span{
+      display:inline-block; margin:0 10px;
+      animation:pulse 2s infinite;
+    }
+    @keyframes pulse{
+      0%,100%{ transform:scale(1); opacity:1 }
+      50%{ transform:scale(1.15); opacity:.8 }
+    }
+
+    @media (max-width:560px){
+      header{ font-size:2.2rem; letter-spacing:2px; }
+      .menu-section{ padding:22px 14px; }
+      li{ font-size:1.03rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>Menu</header>
+
+<!-- ENTRADAS -->
+<section class="menu-section" id="entradas">
+  <h2>Entradas</h2>
+  <ul>
+    <li><span>🦑 Lulas Panadas</span><span class="price">300 MT</span></li>
+    <li><span>🥣 Sopas de Legumes</span><span class="price">150 MT</span></li>
+    <li><span>🥕🥦 Sopas de Vegetais</span><span class="price">70 MT</span></li>
+    <li><span>🫘 Sopa de Feijão</span><span class="price">70 MT</span></li>
+    <li><span>🥟 Chamussas de Carne</span><span class="price">30 MT</span></li>
+    <li><span>🥟🐟 Chamussas de Peixe</span><span class="price">25 MT</span></li>
+    <li><span>🥟 Rissóis</span><span class="price">30 MT</span></li>
+    <li><span>🐚 Casquinhas</span><span class="price">50 MT</span></li>
+  </ul>
+</section>
+
+<!-- FRANGOS -->
+<section class="menu-section" id="frangos">
+  <h2>Frangos</h2>
+  <ul>
+    <li><span>🍗 ¼ de Frango Assado</span><span class="price">250 MT</span></li>
+    <li><span>🍗🍗 ½ de Frango Assado</span><span class="price">450 MT</span></li>
+    <li><span>🔥 ½ de Frango Zambezianno</span><span class="price">450 MT</span></li>
+    <li><span>🍗 Frango Inteiro</span><span class="price">1000 MT</span></li>
+    <li><span>🥢 Chicken Stir Fry</span><span class="price">450 MT</span></li>
+    <li><span>🥦🥕 Vegetable Stir Fry</span><span class="price">350 MT</span></li>
+    <li><span>🍗 Frango Panado</span><span class="price">250 MT</span></li>
+  </ul>
+</section>
+
+<!-- SEA FOOD -->
+<section class="menu-section" id="seafood">
+  <h2>Sea Food</h2>
+  <ul>
+    <li><span>🦑 Lulas Grelhadas</span><span class="price">450 MT</span></li>
+    <li><span>🦐 Camarão Grelhado</span><span class="price">800 MT</span></li>
+    <li><span>🐟 Peixe Grelhado</span><span class="price">350 – 1000 MT</span></li>
+  </ul>
+</section>
+
+<!-- SALADAS -->
+<section class="menu-section" id="saladas">
+  <h2>Saladas</h2>
+  <ul>
+    <li><span>🥗 Salada Grega</span><span class="price">200 MT</span></li>
+    <li><span>🥗 Salada Fria</span><span class="price">200 MT</span></li>
+    <li><span>🥒 Salada de Pepino</span><span class="price">100 MT</span></li>
+    <li><span>🥬 Salada de Alface</span><span class="price">50 MT</span></li>
+    <li><span>🥬 Salada de Repolho</span><span class="price">100 MT</span></li>
+    <li><span>🫐 Salada de Beterraba</span><span class="price">100 MT</span></li>
+  </ul>
+</section>
+
+<!-- BEBIDAS / CAFÉS -->
+<section class="menu-section" id="bebidas">
+  <h2>Bebidas / Cafés</h2>
+  <ul>
+    <li><span>☕ Café Simples</span><span class="price">70 MT</span></li>
+    <li><span>☕️ Café Expresso</span><span class="price">100 MT</span></li>
+    <li><span>☕️ Cappuccino</span><span class="price">120 MT</span></li>
+    <li><span>🍵 Chá Simples</span><span class="price">50 MT</span></li>
+    <li><span>🥤 Milkshake</span><span class="price">150 MT</span></li>
+    <li><span>🥤🍓 Cocktail de Frutas</span><span class="price">150 MT</span></li>
+    <li><span>🧃 Sumos Naturais</span><span class="price">100 MT</span></li>
+  </ul>
+</section>
+
+<!-- COMIDA INDIANA -->
+<section class="menu-section" id="indiana">
+  <h2>Comida Indiana</h2>
+  <ul>
+    <li><span>🍗 Bryan de Frango</span><span class="price">300 MT</span></li>
+    <li><span>🐄 Bryan de Carne de Vaca</span><span class="price">300 MT</span></li>
+    <li><span>🍛 Akiny</span><span class="price">250 MT</span></li>
+    <li><span>🍗🧈 Butter Chicken</span><span class="price">300 MT</span></li>
+  </ul>
+</section>
+
+<!-- MASSAS -->
+<section class="menu-section" id="massas">
+  <h2>Massas</h2>
+  <ul>
+    <li><span>🍝 Massa à Bolonhesa</span><span class="price">400 MT</span></li>
+    <li><span>🍝 Lasanha</span><span class="price">450 – 650 MT</span></li>
+  </ul>
+</section>
+
+<!-- BIFES, HAMBÚRGUERES E SANDES -->
+<section class="menu-section" id="bifes">
+  <h2>Bifes, Hambúrgueres e Sandes</h2>
+  <ul>
+    <li><span>🥩 Bife com Natas</span><span class="price">700 MT</span></li>
+    <li><span>🥩 Bife à Portuguesa</span><span class="price">700 MT</span></li>
+    <li><span>🥪 Prego Simples</span><span class="price">230 MT</span></li>
+    <li><span>🥪 Prego Completo</span><span class="price">300 MT</span></li>
+    <li><span>🍔 Hambúrguer Simples</span><span class="price">200 MT</span></li>
+    <li><span>🍔🍳 Hambúrguer Completo</span><span class="price">250 MT</span></li>
+    <li><span>🍔🐔 Hambúrguer de Frango Simples</span><span class="price">220 MT</span></li>
+    <li><span>🍔🐔🍳 Hambúrguer de Frango Completo</span><span class="price">270 MT</span></li>
+    <li><span>🌭 Cachorro Quente</span><span class="price">200 MT</span></li>
+    <li><span>🧀🍅 Tosta de Queijo/Tomate</span><span class="price">80 – 100 MT</span></li>
+    <li><span>🐟🥪 Tosta de Atum</span><span class="price">120 MT</span></li>
+    <li><span>🐔🥪 Tosta de Frango</span><span class="price">150 MT</span></li>
+    <li><span>🍟 Dose de Batatas</span><span class="price">100 MT</span></li>
+    <li><span>🥚🥪 Sandes de Ovos</span><span class="price">40 MT</span></li>
+    <li><span>🧀🥪 Sandes de Queijo</span><span class="price">80 MT</span></li>
+    <li><span>🥪 Sandes de Palon</span><span class="price">80 MT</span></li>
+  </ul>
+</section>
+
+<!-- CARIL TRADICIONAL -->
+<section class="menu-section" id="caril">
+  <h2>Caril Tradicional</h2>
+  <ul>
+    <li><span>🐄 Guisado de Vaca</span><span class="price">250 MT</span></li>
+    <li><span>🐐 Guisado de Cabrito</span><span class="price">250 MT</span></li>
+    <li><span>🫘🥤 Feijoada + Refresco 300ml</span><span class="price">200 MT</span></li>
+    <li><span>🌿🌰🥤 Matapa + Refresco 300ml</span><span class="price">200 MT</span></li>
+  </ul>
+</section>
+
+<!-- ACOMPANHANTES -->
+<section class="menu-section" id="acompanhantes">
+  <h2>Acompanhantes</h2>
+  <ul>
+    <li><span>🍚 Arroz de Vegetais</span><span class="price">100 MT</span></li>
+    <li><span>🍚🥕 Arroz Chinês</span><span class="price">100 MT</span></li>
+    <li><span>🥥🍚 Arroz de Coco</span><span class="price">70 MT</span></li>
+    <li><span>🍚 Arroz Branco</span><span class="price">50 MT</span></li>
+    <li><span>🫓 Apas</span><span class="price">25 MT</span></li>
+  </ul>
+</section>
+
+<footer>
+  <div class="contact">
+    <span>📞 87 700 5500</span> |
+    <span>📞 84 700 5500</span> |
+    <span>✉️ khaagyy7@gmail.com</span>
+  </div>
+  <div>© Restaurante KG7</div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.style.animationDelay="0s";
+        e.target.classList.add('visible');
+      }
+    })
+  },{threshold:.2});
+  document.querySelectorAll('.menu-section h2, .menu-section ul').forEach(el=>io.observe(el));
+
+  document.querySelectorAll('.menu-section').forEach(section=>{
+    const ul=section.querySelector('ul');
+    if(!ul) return;
+    const count=ul.querySelectorAll('li').length;
+    if(count>=5){
+      section.classList.add('with-logo');
+      section.style.setProperty('--logo-height','400px');
+    }else if(count===4){
+      section.classList.add('with-logo');
+      section.style.setProperty('--logo-height','300px');
+    }else{
+      section.classList.remove('with-logo');
+      section.style.removeProperty('--logo-height');
+    }
+  });
+</script>
+
+</body>
+</html>
